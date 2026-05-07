@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mon Profil | Le Wagon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --card: #141414;
+      --accent: #e8c96d;
+      --accent2: #c45c3a;
+      --text: #f0ede6;
+      --muted: #7a7570;
+      --border: #252525;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(ellipse at 20% 20%, rgba(232,201,109,0.06) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 80%, rgba(196,92,58,0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      gap: 36px;
+      margin-bottom: 60px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      display: block;
+      background: var(--card);
+    }
+
+    .avatar-placeholder {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .status-dot {
+      width: 14px;
+      height: 14px;
+      background: #4ade80;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+    }
+
+    .header-info {
+      padding-top: 8px;
+    }
+
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 420px;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 70%);
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    section:nth-child(3) { animation-delay: 0.15s; }
+    section:nth-child(4) { animation-delay: 0.25s; }
+    section:nth-child(5) { animation-delay: 0.35s; }
+    section:nth-child(6) { animation-delay: 0.45s; }
+
+    .section-title {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* About */
+    .about-text {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #c9c4bb;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .skill-tag.highlight {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-number {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .header { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="avatar-wrap">
+      <div class="avatar-placeholder">🧑‍💻</div>
+      <div class="status-dot"></div>
+    </div>
+    <div class="header-info">
+      <div class="label">Le Wagon · UC-Business 2026</div>
+      <h1>Votre Nom</h1>
+      <p class="tagline">Étudiant(e) en développement web passionné(e) par la création d'interfaces élégantes et fonctionnelles.</p>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section>
+    <div class="section-title">À propos</div>
+    <p class="about-text">
+      Je suis actuellement en formation intensive au Wagon, où j'apprends les fondamentaux du développement web — du HTML/CSS aux interactions JavaScript. Ce projet représente ma première page de profil en ligne, une étape clé dans mon parcours vers le monde du code.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section>
+    <div class="section-title">Compétences</div>
+    <div class="skills-grid">
+      <span class="skill-tag highlight">HTML5</span>
+      <span class="skill-tag highlight">CSS3</span>
+      <span class="skill-tag">Responsive Design</span>
+      <span class="skill-tag">Flexbox</span>
+      <span class="skill-tag">Grid</span>
+      <span class="skill-tag">Git & GitHub</span>
+      <span class="skill-tag">Figma</span>
+      <span class="skill-tag">JavaScript (en cours)</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <div class="section-title">Projets</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-number">01</div>
+        <div class="project-name">Page de Profil</div>
+        <p class="project-desc">Ma première page web personnelle construite avec HTML & CSS pendant la formation Le Wagon.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-number">02</div>
+        <div class="project-name">Projet à venir</div>
+        <p class="project-desc">Des projets passionnants sont en cours de développement. Revenez bientôt !</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <div class="section-title">Contact</div>
+    <div class="contact-links">
+      <a href="mailto:votre@email.com" class="contact-link">✉ Email</a>
+      <a href="https://github.com/" target="_blank" class="contact-link">⌥ GitHub</a>
+      <a href="https://linkedin.com/" target="_blank" class="contact-link">↗ LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    Construit avec ♥ lors du bootcamp <span>Le Wagon</span> · 2026
+  </footer>
+
+</div>
+</body>
+</html>
